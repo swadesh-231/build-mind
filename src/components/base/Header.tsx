@@ -1,4 +1,6 @@
-import { Zap } from "lucide-react";
+import { Button } from "@base-ui/react";
+import { Show, SignInButton } from "@clerk/nextjs";
+import { ArrowRight, Zap } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -26,6 +28,20 @@ const Header = () => {
             <Zap className="h-3 w-3 fill-white/70" />
             credits
           </span>
+          <Show when="signed-out">
+            <SignInButton mode="modal">
+              <Button className="inline-flex h-8 items-center rounded-full px-3 text-[13px] font-medium text-white/50 transition-colors hover:bg-transparent hover:text-white/90">
+                Sign in
+              </Button>
+            </SignInButton>
+
+            <SignInButton mode="modal">
+              <Button className="inline-flex h-8 items-center gap-1.5 rounded-full bg-white px-4 text-[13px] font-semibold text-black transition-colors hover:bg-white/90 active:scale-95">
+                Get Started
+                <ArrowRight className="h-3 w-3 opacity-60" />
+              </Button>
+            </SignInButton>
+          </Show>
         </div>
       </nav>
     </header>
